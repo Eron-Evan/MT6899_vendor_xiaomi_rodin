@@ -324,7 +324,9 @@ PRODUCT_COPY_FILES += \
     vendor/xiaomi/rodin/proprietary/recovery/root/vendor/odm/firmware/rodin_gtp_thp_config.ini:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/odm/firmware/rodin_gtp_thp_config.ini \
     vendor/xiaomi/rodin/proprietary/recovery/root/vendor/odm/firmware/rodin_gtp_thp_config_vendor.ini:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/odm/firmware/rodin_gtp_thp_config_vendor.ini \
     vendor/xiaomi/rodin/proprietary/system/etc/public.libraries-mtk.txt:$(TARGET_COPY_OUT_SYSTEM)/etc/public.libraries-mtk.txt \
+    vendor/xiaomi/rodin/proprietary/system_ext/etc/init/android.hardware.audio.parameter_parser.service.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/android.hardware.audio.parameter_parser.service.rc \
     vendor/xiaomi/rodin/proprietary/system_ext/etc/init/init.vtservice.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.vtservice.rc \
+    vendor/xiaomi/rodin/proprietary/system_ext/etc/permissions/com.android.hotwordenrollment.common.util.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/com.android.hotwordenrollment.common.util.xml \
     vendor/xiaomi/rodin/proprietary/system_ext/etc/sysconfig/com.mediatek.ims.config.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/sysconfig/com.mediatek.ims.config.xml \
     vendor/xiaomi/rodin/proprietary/vendor/bin/crossbuild/DataSet/SQLiteModule/db/port_select.db:$(TARGET_COPY_OUT_VENDOR)/bin/crossbuild/DataSet/SQLiteModule/db/port_select.db \
     vendor/xiaomi/rodin/proprietary/vendor/data/model/VEdynamic.dla:$(TARGET_COPY_OUT_VENDOR)/data/model/VEdynamic.dla \
@@ -509,6 +511,7 @@ PRODUCT_COPY_FILES += \
     vendor/xiaomi/rodin/proprietary/vendor/etc/dolby/dax-default.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-default.xml \
     vendor/xiaomi/rodin/proprietary/vendor/etc/dolby/dax-fs19xx-spatializer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-fs19xx-spatializer.xml \
     vendor/xiaomi/rodin/proprietary/vendor/etc/dolby/dax-fs19xx.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-fs19xx.xml \
+    vendor/xiaomi/rodin/proprietary/vendor/etc/dolby_vision.cfg:$(TARGET_COPY_OUT_VENDOR)/etc/dolby_vision.cfg \
     vendor/xiaomi/rodin/proprietary/vendor/etc/ecc_list.xml:$(TARGET_COPY_OUT_VENDOR)/etc/ecc_list.xml \
     vendor/xiaomi/rodin/proprietary/vendor/etc/ecc_list_preference.xml:$(TARGET_COPY_OUT_VENDOR)/etc/ecc_list_preference.xml \
     vendor/xiaomi/rodin/proprietary/vendor/etc/elliptic_sensor.xml:$(TARGET_COPY_OUT_VENDOR)/etc/elliptic_sensor.xml \
@@ -572,6 +575,7 @@ PRODUCT_COPY_FILES += \
     vendor/xiaomi/rodin/proprietary/vendor/etc/init/tee-supplicant.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/tee-supplicant.rc \
     vendor/xiaomi/rodin/proprietary/vendor/etc/init/touch_boost.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/touch_boost.rc \
     vendor/xiaomi/rodin/proprietary/vendor/etc/init/vendor.dolby.media.c2-default-service-dax.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolby.media.c2-default-service-dax.rc \
+    vendor/xiaomi/rodin/proprietary/vendor/etc/init/vendor.dolby.media.c2-service-vision.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolby.media.c2-service-vision.rc \
     vendor/xiaomi/rodin/proprietary/vendor/etc/init/vendor.mediatek.hardware.mmagent-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.mediatek.hardware.mmagent-service.rc \
     vendor/xiaomi/rodin/proprietary/vendor/etc/init/vendor.mediatek.hardware.mmlpq@V1-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.mediatek.hardware.mmlpq@V1-service.rc \
     vendor/xiaomi/rodin/proprietary/vendor/etc/init/vendor.mediatek.hardware.mms-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.mediatek.hardware.mms-service.rc \
@@ -673,6 +677,9 @@ PRODUCT_COPY_FILES += \
     vendor/xiaomi/rodin/proprietary/vendor/etc/permissions/android.hardware.audio.pro.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.pro.xml \
     vendor/xiaomi/rodin/proprietary/vendor/etc/permissions/android.hardware.identity_credential.mitee.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.identity_credential.mitee.xml \
     vendor/xiaomi/rodin/proprietary/vendor/etc/permissions/camera_extensions.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/camera_extensions.xml \
+    vendor/xiaomi/rodin/proprietary/vendor/etc/permissions/com.mediatek.hardware.vow.gva.tflite.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.mediatek.hardware.vow.gva.tflite.xml \
+    vendor/xiaomi/rodin/proprietary/vendor/etc/permissions/com.mediatek.hardware.vow.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.mediatek.hardware.vow.xml \
+    vendor/xiaomi/rodin/proprietary/vendor/etc/permissions/com.mediatek.hardware.vow_dsp.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.mediatek.hardware.vow_dsp.xml \
     vendor/xiaomi/rodin/proprietary/vendor/etc/pq_flag.xml:$(TARGET_COPY_OUT_VENDOR)/etc/pq_flag.xml \
     vendor/xiaomi/rodin/proprietary/vendor/etc/sensor_diag.cfg:$(TARGET_COPY_OUT_VENDOR)/etc/sensor_diag.cfg \
     vendor/xiaomi/rodin/proprietary/vendor/etc/slp_conf:$(TARGET_COPY_OUT_VENDOR)/etc/slp_conf \
@@ -826,6 +833,10 @@ PRODUCT_PACKAGES += \
     android.hardware.audio.core-impl-mediatek \
     android.hardware.bluetooth.audio-impl-mediatek \
     android.hardware.security.keymint-V3-ndk-v36 \
+    c2.dolby.client \
+    c2.dolby.hevc.dec \
+    c2.dolby.hevc.sec.dec \
+    c2.dolby.store \
     com.xiaomi.camdfx \
     com.xiaomi.immunesystem.bigdata \
     com.xiaomi.immunesystem.bigdata2 \
@@ -953,14 +964,21 @@ PRODUCT_PACKAGES += \
     libccci_util \
     libcmdl \
     libcmdl_ndk.mtk.vndk \
+    libcodec2_aidl_prebuilt \
     libcodec2_fsr \
+    libcodec2_hal_common_prebuilt \
+    libcodec2_hidl@1.0_prebuilt \
+    libcodec2_hidl@1.1_prebuilt \
+    libcodec2_hidl@1.2_prebuilt \
     libcodec2_hidl_plugin_prebuilt \
     libcodec2_mtk_c2store \
     libcodec2_mtk_vdec \
     libcodec2_mtk_venc \
     libcodec2_soft_ac4dec \
+    libcodec2_soft_common_prebuilt \
     libcodec2_soft_ddpdec \
     libcodec2_store_dolby \
+    libcodec2_vndk_prebuilt \
     libcodec2_vpp_AIMEMC_plugin \
     libcodec2_vpp_AISR_plugin \
     libcodec2_vpp_fa_plugin \
@@ -996,6 +1014,9 @@ PRODUCT_PACKAGES += \
     libdlbdsservice \
     libdlbpreg \
     libdmshal \
+    libdolbydecoderprocessor \
+    libdolbyeglcore \
+    libdolbyottcameracontrol \
     libecoengine \
     libfeature.hdr10 \
     libfeaturepolicy \
@@ -1024,8 +1045,6 @@ PRODUCT_PACKAGES += \
     libimagebuffer_wrapper \
     libimgstream_sync \
     libimgsys_osal \
-    libion_mtk \
-    libion_ulit \
     libipsec_ims_shr \
     libjpeg-alpha-oal_vendor \
     libjpeg-alpha_vendor \
@@ -1134,7 +1153,7 @@ PRODUCT_PACKAGES += \
     libmvpuop_mtk_nn \
     libneuroeara \
     libneuron_graph_delegate.mtk-vendor \
-    libnir_neon_driver_ndk.mtk.vndk \
+    libnir_neon_driver_ndk.mtk.vndk-vendor \
     libnotifyaudiohal \
     libnpagent \
     libnpagent_server \
@@ -1158,6 +1177,7 @@ PRODUCT_PACKAGES += \
     librilfusion \
     librt_extamp_intf \
     libsdrparser \
+    libsfplugin_ccodec_utils_prebuilt \
     libshadowhook \
     libsilkybrightnesscore \
     libsimlock \
@@ -1166,6 +1186,7 @@ PRODUCT_PACKAGES += \
     libspatializerparamstorage \
     libspeech_enh_lib \
     libspeechparser_vendor \
+    libstagefright_bufferqueue_helper_prebuilt \
     libstorage_otp \
     libswtcc \
     libsysenv \
@@ -1199,7 +1220,6 @@ PRODUCT_PACKAGES += \
     libvow_ap_test_vaca_nn \
     libvow_comp_test \
     libvpu5 \
-    libwifi-hal-mtk \
     libwpfa \
     libwvkeybox \
     libxiaomi_mtkril \
@@ -1750,7 +1770,6 @@ PRODUCT_PACKAGES += \
     libsignal \
     libsink-mtk \
     libsource \
-    libtfa98xx_cal \
     libtflite_mtk.mtk \
     libvcodec_cap \
     libvcodec_capenc \
@@ -1907,6 +1926,8 @@ PRODUCT_PACKAGES += \
     vendor.xiaomi.hardware.mediaeventgatherservice-V1-ndk \
     com.google.android.widevine.nonupdatable \
     MiuiCit \
+    HotwordEnrollmentXGoogleRISCV_WIDEBAND \
+    HotwordEnrollmentYGoogleRISCV_WIDEBAND \
     ImsService \
     MtkGbaService \
     MtkTelephonyAssist \
@@ -1914,6 +1935,7 @@ PRODUCT_PACKAGES += \
     goodix_sz_rodin \
     camerax-vendor-extensions \
     androidx.camera.extensions.impl \
+    com.android.hotwordenrollment.common.util \
     mediatek-ims-base \
     mediatek-ims-extension-plugin \
     mediatek-telephony-base \
@@ -1954,12 +1976,12 @@ PRODUCT_PACKAGES += \
     manifest_vendor.xiaomi.hardware.tidaservice.xml \
     vendor.xiaomi.hw.touchfeature-service.xml \
     vendor.xiaomi.sensor.citsensorservice.aidl.xml \
+    spkcal \
     batterysecret \
     camera_cal \
     cameratest \
     ccci_mdinit \
     ccci_rpcd \
-    conninfra_loader \
     displayfeature \
     fuelgauged \
     fuelgauged_nvram \
@@ -1978,6 +2000,7 @@ PRODUCT_PACKAGES += \
     tetheroffloadservice \
     vendor.dolby.dms.service \
     vendor.dolby.media.c2-default-service-dax \
+    vendor.dolby.media.c2-service-vision \
     vendor.mediatek.hardware.gnss-service \
     vendor.mediatek.hardware.gpuserv-service \
     vendor.mediatek.hardware.mmagent-service \
@@ -2003,14 +2026,12 @@ PRODUCT_PACKAGES += \
     volte_rcs_ua \
     wmt_launcher \
     wmt_loader \
-    spkcal \
-    spkcal_88263s \
-    spkcal_88263s_m16 \
+    android.hardware.audio.parameter_parser.service \
     spkcal_88263s_m9 \
-    spkcal_88263s_n12 \
-    spkcal_88263s_n12a \
-    spkcal_88263s_o10 \
-    spkcal_tfa \
+    spkcal_p10 \
+    spkcal_si_o12u \
+    spkcal_si_p12a \
+    spkcal_tfa98xx \
     vtservice \
     fidoca_mitee \
     vendor.xiaomi.hw.touchfeature-service \

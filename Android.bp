@@ -6,6 +6,7 @@ soong_namespace {
     imports: [
         "device/xiaomi/rodin",
         "hardware/mediatek",
+        "hardware/mediatek/libion_mtk",
         "hardware/mediatek/libmtkperf_client",
         "hardware/xiaomi",
     ],
@@ -231,6 +232,188 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "libbinder_ndk",
                 "android.hardware.security.secureclock-V1-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "c2.dolby.client",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/c2.dolby.client.so",
+            ],
+            shared_libs: [
+                "android.hardware.media.c2-V1-ndk",
+                "libbinder_ndk",
+                "libcodec2_aidl_prebuilt",
+                "libstagefright_aidl_bufferpool2",
+                "server_configurable_flags",
+                "libaconfig_storage_read_api_cc",
+                "libbase",
+                "liblog",
+                "libcodec2",
+                "libcodec2_hal_common_prebuilt",
+                "libcodec2_vndk_prebuilt",
+                "libutils",
+                "android.hardware.media.c2@1.0",
+                "libcodec2_hidl@1.0_prebuilt",
+                "libhidlbase",
+                "libcutils",
+                "libstagefright_bufferpool@2.0.1",
+                "libnativewindow",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "c2.dolby.hevc.dec",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/c2.dolby.hevc.dec.so",
+            ],
+            shared_libs: [
+                "libdolbyottcameracontrol",
+                "libsensorndkbridge",
+                "android.hardware.media.c2-V1-ndk",
+                "libbinder_ndk",
+                "libcodec2_aidl_prebuilt",
+                "libstagefright_aidl_bufferpool2",
+                "server_configurable_flags",
+                "libaconfig_storage_read_api_cc",
+                "libcodec2_hal_common_prebuilt",
+                "android.hardware.media.c2@1.0",
+                "libcodec2_hidl@1.0_prebuilt",
+                "libcodec2_soft_common_prebuilt",
+                "libcutils",
+                "libsfplugin_ccodec_utils_prebuilt",
+                "libstagefright_foundation",
+                "libbase",
+                "liblog",
+                "libcodec2",
+                "libcodec2_vndk_prebuilt",
+                "libutils",
+                "libEGL",
+                "libGLESv3",
+                "c2.dolby.store",
+                "c2.dolby.client",
+                "libstagefright_bufferpool@2.0.1",
+                "libdolbydecoderprocessor",
+                "libui",
+                "libhidlbase",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "c2.dolby.hevc.sec.dec",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/c2.dolby.hevc.sec.dec.so",
+            ],
+            shared_libs: [
+                "libdolbyottcameracontrol",
+                "libsensorndkbridge",
+                "android.hardware.media.c2-V1-ndk",
+                "libbinder_ndk",
+                "libcodec2_aidl_prebuilt",
+                "libstagefright_aidl_bufferpool2",
+                "server_configurable_flags",
+                "libaconfig_storage_read_api_cc",
+                "libcodec2_hal_common_prebuilt",
+                "android.hardware.media.c2@1.0",
+                "libcodec2_hidl@1.0_prebuilt",
+                "libcodec2_soft_common_prebuilt",
+                "libcutils",
+                "libsfplugin_ccodec_utils_prebuilt",
+                "libstagefright_foundation",
+                "libbase",
+                "liblog",
+                "libcodec2",
+                "libcodec2_vndk_prebuilt",
+                "libutils",
+                "libEGL",
+                "libGLESv3",
+                "c2.dolby.store",
+                "c2.dolby.client",
+                "libstagefright_bufferpool@2.0.1",
+                "libdolbydecoderprocessor",
+                "libui",
+                "libhidlbase",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "c2.dolby.store",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/c2.dolby.store.so",
+            ],
+            shared_libs: [
+                "server_configurable_flags",
+                "libaconfig_storage_read_api_cc",
+                "libbase",
+                "libcodec2",
+                "libcodec2_hal_common_prebuilt",
+                "libcodec2_vndk_prebuilt",
+                "libutils",
+                "android.hardware.media.c2@1.0",
+                "libcodec2_hidl@1.0_prebuilt",
+                "liblog",
+                "libcutils",
+                "libdmabufheap",
                 "libc++",
                 "libc",
                 "libm",
@@ -4167,6 +4350,49 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libcodec2_aidl_prebuilt",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libcodec2_aidl_prebuilt.so",
+            ],
+            shared_libs: [
+                "server_configurable_flags",
+                "libaconfig_storage_read_api_cc",
+                "android.hardware.common-V2-ndk",
+                "android.hardware.media.bufferpool2-V2-ndk",
+                "android.hardware.media.c2-V1-ndk",
+                "libbase",
+                "libbinder_ndk",
+                "libcodec2",
+                "libcodec2_hal_common_prebuilt",
+                "libcodec2_vndk_prebuilt",
+                "libcutils",
+                "libhidlbase",
+                "liblog",
+                "libnativewindow",
+                "libstagefright_aidl_bufferpool2",
+                "libstagefright_bufferpool@2.0.1",
+                "libui",
+                "libutils",
+                "libcodec2_hidl_plugin_prebuilt",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libcodec2_fsr",
     owner: "xiaomi",
     strip: {
@@ -4212,6 +4438,172 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libcodec2_hal_common_prebuilt",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libcodec2_hal_common_prebuilt.so",
+            ],
+            shared_libs: [
+                "libbase",
+                "libcodec2",
+                "libcodec2_vndk_prebuilt",
+                "liblog",
+                "libstagefright_foundation",
+                "server_configurable_flags",
+                "libaconfig_storage_read_api_cc",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libcodec2_hidl@1.0_prebuilt",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libcodec2_hidl@1.0_prebuilt.so",
+            ],
+            shared_libs: [
+                "android.hardware.graphics.bufferqueue@1.0",
+                "android.hardware.graphics.bufferqueue@2.0",
+                "android.hardware.graphics.common@1.0",
+                "android.hardware.media@1.0",
+                "android.hardware.media.bufferpool@2.0",
+                "android.hardware.media.c2@1.0",
+                "android.hardware.media.omx@1.0",
+                "libbase",
+                "libcodec2",
+                "libcodec2_hal_common_prebuilt",
+                "libcodec2_vndk_prebuilt",
+                "libcutils",
+                "libhidlbase",
+                "liblog",
+                "libstagefright_bufferpool@2.0.1",
+                "libui",
+                "libutils",
+                "libstagefright_bufferqueue_helper_prebuilt",
+                "libcodec2_hidl_plugin_prebuilt",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libcodec2_hidl@1.1_prebuilt",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libcodec2_hidl@1.1_prebuilt.so",
+            ],
+            shared_libs: [
+                "android.hardware.graphics.bufferqueue@1.0",
+                "android.hardware.graphics.bufferqueue@2.0",
+                "android.hardware.graphics.common@1.0",
+                "android.hardware.media@1.0",
+                "android.hardware.media.bufferpool@2.0",
+                "android.hardware.media.c2@1.0",
+                "android.hardware.media.c2@1.1",
+                "android.hardware.media.omx@1.0",
+                "libbase",
+                "libcodec2",
+                "libcodec2_hal_common_prebuilt",
+                "libcodec2_hidl@1.0_prebuilt",
+                "libcodec2_vndk_prebuilt",
+                "libcutils",
+                "libhidlbase",
+                "liblog",
+                "libstagefright_bufferpool@2.0.1",
+                "libui",
+                "libutils",
+                "libstagefright_bufferqueue_helper_prebuilt",
+                "libcodec2_hidl_plugin_prebuilt",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libcodec2_hidl@1.2_prebuilt",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libcodec2_hidl@1.2_prebuilt.so",
+            ],
+            shared_libs: [
+                "android.hardware.graphics.bufferqueue@1.0",
+                "android.hardware.graphics.bufferqueue@2.0",
+                "android.hardware.graphics.common@1.0",
+                "android.hardware.media@1.0",
+                "android.hardware.media.bufferpool@2.0",
+                "android.hardware.media.c2@1.0",
+                "android.hardware.media.c2@1.1",
+                "android.hardware.media.c2@1.2",
+                "android.hardware.media.omx@1.0",
+                "libbase",
+                "libcodec2",
+                "libcodec2_hal_common_prebuilt",
+                "libcodec2_hidl@1.0_prebuilt",
+                "libcodec2_hidl@1.1_prebuilt",
+                "libcodec2_vndk_prebuilt",
+                "libcutils",
+                "libhidlbase",
+                "liblog",
+                "libstagefright_bufferpool@2.0.1",
+                "libui",
+                "libutils",
+                "libstagefright_bufferqueue_helper_prebuilt",
+                "libcodec2_hidl_plugin_prebuilt",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libcodec2_hidl_plugin_prebuilt",
     owner: "xiaomi",
     strip: {
@@ -4242,14 +4634,14 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libcodec2_mtk_c2store.so",
             ],
             shared_libs: [
-                "libcodec2_soft_common",
+                "libcodec2_soft_common_prebuilt",
                 "libcutils",
                 "liblog",
-                "libsfplugin_ccodec_utils",
+                "libsfplugin_ccodec_utils_prebuilt",
                 "libstagefright_foundation",
                 "libbase",
                 "libcodec2",
-                "libcodec2_vndk",
+                "libcodec2_vndk_prebuilt",
                 "libutils",
                 "libion",
                 "libion_mtk",
@@ -4280,15 +4672,15 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "android.hardware.media.c2-V1-ndk",
                 "libbinder_ndk",
-                "libcodec2_aidl",
+                "libcodec2_aidl_prebuilt",
                 "server_configurable_flags",
                 "libaconfig_storage_read_api_cc",
                 "android.hardware.media.c2@1.0",
                 "android.hardware.media.c2@1.1",
                 "android.hardware.media.c2@1.2",
-                "libcodec2_hidl@1.0",
-                "libcodec2_hidl@1.1",
-                "libcodec2_hidl@1.2",
+                "libcodec2_hidl@1.0_prebuilt",
+                "libcodec2_hidl@1.1_prebuilt",
+                "libcodec2_hidl@1.2_prebuilt",
                 "libformatter-v33",
                 "libdpframework",
                 "android.hardware.graphics.bufferqueue@2.0",
@@ -4305,15 +4697,15 @@ cc_prebuilt_library_shared {
                 "libstagefright_aidl_bufferpool2",
                 "libcodec2_fsr",
                 "libpqparamparser",
-                "libcodec2_hal_common",
-                "libcodec2_soft_common",
+                "libcodec2_hal_common_prebuilt",
+                "libcodec2_soft_common_prebuilt",
                 "libcutils",
                 "liblog",
-                "libsfplugin_ccodec_utils",
+                "libsfplugin_ccodec_utils_prebuilt",
                 "libstagefright_foundation",
                 "libbase",
                 "libcodec2",
-                "libcodec2_vndk",
+                "libcodec2_vndk_prebuilt",
                 "libutils",
                 "libion",
                 "libdmabufheap",
@@ -4351,15 +4743,15 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "android.hardware.media.c2-V1-ndk",
                 "libbinder_ndk",
-                "libcodec2_aidl",
+                "libcodec2_aidl_prebuilt",
                 "server_configurable_flags",
                 "libaconfig_storage_read_api_cc",
                 "android.hardware.media.c2@1.0",
                 "android.hardware.media.c2@1.1",
                 "android.hardware.media.c2@1.2",
-                "libcodec2_hidl@1.0",
-                "libcodec2_hidl@1.1",
-                "libcodec2_hidl@1.2",
+                "libcodec2_hidl@1.0_prebuilt",
+                "libcodec2_hidl@1.1_prebuilt",
+                "libcodec2_hidl@1.2_prebuilt",
                 "libformatter-v33",
                 "libdpframework",
                 "android.hardware.graphics.bufferqueue@2.0",
@@ -4376,15 +4768,15 @@ cc_prebuilt_library_shared {
                 "libstagefright_aidl_bufferpool2",
                 "libcodec2_fsr",
                 "libpqparamparser",
-                "libcodec2_hal_common",
-                "libcodec2_soft_common",
+                "libcodec2_hal_common_prebuilt",
+                "libcodec2_soft_common_prebuilt",
                 "libcutils",
                 "liblog",
-                "libsfplugin_ccodec_utils",
+                "libsfplugin_ccodec_utils_prebuilt",
                 "libstagefright_foundation",
                 "libbase",
                 "libcodec2",
-                "libcodec2_vndk",
+                "libcodec2_vndk_prebuilt",
                 "libutils",
                 "libion",
                 "libdmabufheap",
@@ -4424,11 +4816,46 @@ cc_prebuilt_library_shared {
                 "libbase",
                 "liblog",
                 "libcodec2",
-                "libcodec2_hal_common",
-                "libcodec2_vndk",
+                "libcodec2_hal_common_prebuilt",
+                "libcodec2_vndk_prebuilt",
                 "libutils",
-                "libcodec2_soft_common",
+                "libcodec2_soft_common_prebuilt",
                 "libcodec2_store_dolby",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libcodec2_soft_common_prebuilt",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libcodec2_soft_common_prebuilt.so",
+            ],
+            shared_libs: [
+                "server_configurable_flags",
+                "libaconfig_storage_read_api_cc",
+                "libbase",
+                "libcodec2",
+                "libcodec2_hal_common_prebuilt",
+                "libcodec2_vndk_prebuilt",
+                "libutils",
+                "libcutils",
+                "liblog",
+                "libsfplugin_ccodec_utils_prebuilt",
+                "libstagefright_foundation",
                 "libc++",
                 "libc",
                 "libm",
@@ -4462,10 +4889,10 @@ cc_prebuilt_library_shared {
                 "libbase",
                 "liblog",
                 "libcodec2",
-                "libcodec2_hal_common",
-                "libcodec2_vndk",
+                "libcodec2_hal_common_prebuilt",
+                "libcodec2_vndk_prebuilt",
                 "libutils",
-                "libcodec2_soft_common",
+                "libcodec2_soft_common_prebuilt",
                 "libcodec2_store_dolby",
                 "libc++",
                 "libc",
@@ -4497,8 +4924,56 @@ cc_prebuilt_library_shared {
                 "libbase",
                 "liblog",
                 "libcodec2",
-                "libcodec2_hal_common",
-                "libcodec2_vndk",
+                "libcodec2_hal_common_prebuilt",
+                "libcodec2_vndk_prebuilt",
+                "libutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libcodec2_vndk_prebuilt",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libcodec2_vndk_prebuilt.so",
+            ],
+            shared_libs: [
+                "server_configurable_flags",
+                "libaconfig_storage_read_api_cc",
+                "android.hardware.graphics.bufferqueue@2.0",
+                "android.hardware.graphics.common@1.2",
+                "android.hardware.common-V2-ndk",
+                "android.hardware.common.fmq-V1-ndk",
+                "android.hardware.media.bufferpool@2.0",
+                "android.hardware.media.bufferpool2-V2-ndk",
+                "android.hardware.media.c2-V1-ndk",
+                "libbase",
+                "libbinder_ndk",
+                "libcutils",
+                "libdmabufheap",
+                "libfmq",
+                "libgralloctypes",
+                "libhidlbase",
+                "libion",
+                "liblog",
+                "libnativewindow",
+                "libstagefright_foundation",
+                "libstagefright_bufferpool@2.0.1",
+                "libstagefright_aidl_bufferpool2",
+                "libui",
                 "libutils",
                 "libc++",
                 "libc",
@@ -4525,11 +5000,11 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libcodec2",
-                "libcodec2_soft_common",
-                "libcodec2_vndk",
+                "libcodec2_soft_common_prebuilt",
+                "libcodec2_vndk_prebuilt",
                 "libgralloc_extra",
                 "libnativewindow",
-                "libsfplugin_ccodec_utils",
+                "libsfplugin_ccodec_utils_prebuilt",
                 "libstagefright_foundation",
                 "libui",
                 "libEGL",
@@ -4577,12 +5052,12 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libcodec2",
-                "libcodec2_soft_common",
-                "libcodec2_vndk",
+                "libcodec2_soft_common_prebuilt",
+                "libcodec2_vndk_prebuilt",
                 "libcutils",
                 "libgralloc_extra",
                 "libnativewindow",
-                "libsfplugin_ccodec_utils",
+                "libsfplugin_ccodec_utils_prebuilt",
                 "libstagefright_foundation",
                 "libui",
                 "libEGL",
@@ -4628,11 +5103,11 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libcodec2_vpp_fa_plugin.so",
             ],
             shared_libs: [
-                "libcodec2_soft_common",
-                "libsfplugin_ccodec_utils",
+                "libcodec2_soft_common_prebuilt",
+                "libsfplugin_ccodec_utils_prebuilt",
                 "libstagefright_foundation",
                 "libcodec2",
-                "libcodec2_vndk",
+                "libcodec2_vndk_prebuilt",
                 "libgralloc_extra",
                 "libdmabufheap",
                 "liblog",
@@ -4663,11 +5138,11 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libcodec2_vpp_frc_plugin.so",
             ],
             shared_libs: [
-                "libcodec2_soft_common",
-                "libsfplugin_ccodec_utils",
+                "libcodec2_soft_common_prebuilt",
+                "libsfplugin_ccodec_utils_prebuilt",
                 "libstagefright_foundation",
                 "libcodec2",
-                "libcodec2_vndk",
+                "libcodec2_vndk_prebuilt",
                 "libgralloc_extra",
                 "libdmabufheap",
                 "liblog",
@@ -4699,11 +5174,11 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libcodec2_vpp_mi_plugin.so",
             ],
             shared_libs: [
-                "libcodec2_soft_common",
-                "libsfplugin_ccodec_utils",
+                "libcodec2_soft_common_prebuilt",
+                "libsfplugin_ccodec_utils_prebuilt",
                 "libstagefright_foundation",
                 "libcodec2",
-                "libcodec2_vndk",
+                "libcodec2_vndk_prebuilt",
                 "libgralloc_extra",
                 "libdmabufheap",
                 "liblog",
@@ -4734,11 +5209,11 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libcodec2_vpp_qt_plugin.so",
             ],
             shared_libs: [
-                "libcodec2_soft_common",
-                "libsfplugin_ccodec_utils",
+                "libcodec2_soft_common_prebuilt",
+                "libsfplugin_ccodec_utils_prebuilt",
                 "libstagefright_foundation",
                 "libcodec2",
-                "libcodec2_vndk",
+                "libcodec2_vndk_prebuilt",
                 "libgralloc_extra",
                 "libdmabufheap",
                 "liblog",
@@ -4769,11 +5244,11 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libcodec2_vpp_rs_plugin.so",
             ],
             shared_libs: [
-                "libcodec2_soft_common",
-                "libsfplugin_ccodec_utils",
+                "libcodec2_soft_common_prebuilt",
+                "libsfplugin_ccodec_utils_prebuilt",
                 "libstagefright_foundation",
                 "libcodec2",
-                "libcodec2_vndk",
+                "libcodec2_vndk_prebuilt",
                 "libgralloc_extra",
                 "libdmabufheap",
                 "liblog",
@@ -4804,11 +5279,11 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libcodec2_vpp_ve_plugin.so",
             ],
             shared_libs: [
-                "libcodec2_soft_common",
-                "libsfplugin_ccodec_utils",
+                "libcodec2_soft_common_prebuilt",
+                "libsfplugin_ccodec_utils_prebuilt",
                 "libstagefright_foundation",
                 "libcodec2",
-                "libcodec2_vndk",
+                "libcodec2_vndk_prebuilt",
                 "libgralloc_extra",
                 "libdmabufheap",
                 "liblog",
@@ -5667,6 +6142,100 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libdolbydecoderprocessor",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libdolbydecoderprocessor.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libEGL",
+                "libGLESv2",
+                "libui",
+                "libutils",
+                "libstagefright_foundation",
+                "libcutils",
+                "libdolbyottcameracontrol",
+                "libhidlbase",
+                "libnativewindow",
+                "libdolbyeglcore",
+                "libcodec2_vndk_prebuilt",
+                "libcodec2",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libdolbyeglcore",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libdolbyeglcore.so",
+            ],
+            shared_libs: [
+                "libEGL",
+                "libGLESv3",
+                "libnativewindow",
+                "libcutils",
+                "liblog",
+                "libutils",
+                "libui",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libdolbyottcameracontrol",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libdolbyottcameracontrol.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libGLESv3",
+                "libEGL",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libecoengine",
     owner: "xiaomi",
     strip: {
@@ -6466,61 +7035,6 @@ cc_prebuilt_library_shared {
                 "libutils",
                 "libladder",
                 "libaedv",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libion_mtk",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libion_mtk.so",
-            ],
-            shared_libs: [
-                "libion",
-                "liblog",
-                "libion_ulit",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libion_ulit",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libion_ulit.so",
-            ],
-            shared_libs: [
-                "libutils",
-                "liblog",
-                "libladder",
                 "libc++",
                 "libc",
                 "libm",
@@ -9774,7 +10288,8 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libnir_neon_driver_ndk.mtk.vndk",
+    name: "libnir_neon_driver_ndk.mtk.vndk-vendor",
+    stem: "libnir_neon_driver_ndk.mtk.vndk",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -10501,6 +11016,38 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libsfplugin_ccodec_utils_prebuilt",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libsfplugin_ccodec_utils_prebuilt.so",
+            ],
+            shared_libs: [
+                "libbase",
+                "libcodec2",
+                "libcodec2_vndk_prebuilt",
+                "libcutils",
+                "liblog",
+                "libnativewindow",
+                "libstagefright_foundation",
+                "libutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libshadowhook",
     owner: "xiaomi",
     strip: {
@@ -10698,6 +11245,41 @@ cc_prebuilt_library_shared {
                 "libaudioutils",
                 "libmedia_helper",
                 "libxml2",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libstagefright_bufferqueue_helper_prebuilt",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libstagefright_bufferqueue_helper_prebuilt.so",
+            ],
+            shared_libs: [
+                "libbase",
+                "libcutils",
+                "libhidlbase",
+                "libhidlmemory",
+                "liblog",
+                "libstagefright_foundation",
+                "libui",
+                "libutils",
+                "android.hardware.graphics.bufferqueue@1.0",
+                "android.hardware.graphics.bufferqueue@2.0",
+                "libgui",
                 "libc++",
                 "libc",
                 "libm",
@@ -11620,35 +12202,6 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libcutils",
                 "libapu_mdw",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libwifi-hal-mtk",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libwifi-hal-mtk.so",
-            ],
-            shared_libs: [
-                "libbase",
-                "libcutils",
-                "liblog",
-                "libnl",
-                "libutils",
                 "libc++",
                 "libc",
                 "libm",
@@ -30289,34 +30842,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libtfa98xx_cal",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/system_ext/lib64/libtfa98xx_cal.so",
-            ],
-            shared_libs: [
-                "libcutils",
-                "libtinyalsa",
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    check_elf_files: false,
-    prefer: true,
-    system_ext_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libtflite_mtk.mtk",
     owner: "xiaomi",
     strip: {
@@ -31722,7 +32247,6 @@ cc_prebuilt_library_shared {
                 "libyuv",
                 "libpng",
                 "libz",
-                "libpiex",
                 "libexpat",
                 "libEGL",
                 "libGLESv2",
@@ -35299,6 +35823,32 @@ android_app_import {
 }
 
 android_app_import {
+    name: "HotwordEnrollmentXGoogleRISCV_WIDEBAND",
+    owner: "xiaomi",
+    apk: "proprietary/product/priv-app/HotwordEnrollmentXGoogleRISCV_WIDEBAND/HotwordEnrollmentXGoogleRISCV_WIDEBAND.apk",
+    preprocessed: true,
+    presigned: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    privileged: true,
+    product_specific: true,
+}
+
+android_app_import {
+    name: "HotwordEnrollmentYGoogleRISCV_WIDEBAND",
+    owner: "xiaomi",
+    apk: "proprietary/product/priv-app/HotwordEnrollmentYGoogleRISCV_WIDEBAND/HotwordEnrollmentYGoogleRISCV_WIDEBAND.apk",
+    preprocessed: true,
+    presigned: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    privileged: true,
+    product_specific: true,
+}
+
+android_app_import {
     name: "ImsService",
     owner: "xiaomi",
     apk: "proprietary/system_ext/priv-app/ImsService/ImsService.apk",
@@ -35371,6 +35921,15 @@ dex_import {
         "proprietary/vendor/framework/androidx.camera.extensions.impl.jar",
     ],
     soc_specific: true,
+}
+
+dex_import {
+    name: "com.android.hotwordenrollment.common.util",
+    owner: "xiaomi",
+    jars: [
+        "proprietary/system_ext/framework/com.android.hotwordenrollment.common.util.jar",
+    ],
+    system_ext_specific: true,
 }
 
 dex_import {
@@ -35736,6 +36295,33 @@ prebuilt_etc_xml {
 }
 
 cc_prebuilt_binary {
+    name: "spkcal",
+    owner: "xiaomi",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/system/bin/spkcal",
+            ],
+            shared_libs: [
+                "liblog",
+                "libutils",
+                "libaudioclient",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+    prefer: true,
+}
+
+cc_prebuilt_binary {
     name: "batterysecret",
     owner: "xiaomi",
     target: {
@@ -35868,32 +36454,6 @@ cc_prebuilt_binary {
                 "libsysenv",
                 "libccci_util",
                 "libc++",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
-    name: "conninfra_loader",
-    owner: "xiaomi",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/conninfra_loader",
-            ],
-            shared_libs: [
-                "libcutils",
-                "liblog",
-                "libc++",
-                "libc",
                 "libm",
                 "libdl",
             ],
@@ -36534,25 +37094,68 @@ cc_prebuilt_binary {
             shared_libs: [
                 "android.hardware.media.c2-V1-ndk",
                 "libbinder_ndk",
-                "libcodec2_aidl",
+                "libcodec2_aidl_prebuilt",
                 "server_configurable_flags",
                 "libaconfig_storage_read_api_cc",
                 "libbase",
                 "liblog",
                 "libcodec2",
-                "libcodec2_hal_common",
+                "libcodec2_hal_common_prebuilt",
                 "libutils",
                 "android.hardware.media.c2@1.0",
                 "android.hardware.media.c2@1.1",
                 "android.hardware.media.c2@1.2",
-                "libcodec2_hidl@1.0",
-                "libcodec2_hidl@1.1",
-                "libcodec2_hidl@1.2",
-                "libcodec2_vndk",
+                "libcodec2_hidl@1.0_prebuilt",
+                "libcodec2_hidl@1.1_prebuilt",
+                "libcodec2_hidl@1.2_prebuilt",
+                "libcodec2_vndk_prebuilt",
                 "libhidlbase",
                 "libavservices_minijail",
                 "libbinder",
                 "libcodec2_store_dolby",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    prefer: true,
+    relative_install_path: "hw",
+    soc_specific: true,
+}
+
+cc_prebuilt_binary {
+    name: "vendor.dolby.media.c2-service-vision",
+    owner: "xiaomi",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/bin/hw/vendor.dolby.media.c2-service-vision",
+            ],
+            shared_libs: [
+                "android.hardware.media.c2-V1-ndk",
+                "libbinder_ndk",
+                "libcodec2_aidl_prebuilt",
+                "libstagefright_aidl_bufferpool2",
+                "server_configurable_flags",
+                "libaconfig_storage_read_api_cc",
+                "libbase",
+                "liblog",
+                "libcodec2",
+                "libcodec2_hal_common_prebuilt",
+                "libcodec2_vndk_prebuilt",
+                "libutils",
+                "android.hardware.media.c2@1.0",
+                "libcodec2_hidl@1.0_prebuilt",
+                "libbinder",
+                "libhidlbase",
+                "c2.dolby.store",
+                "libcutils",
                 "libc++",
                 "libc",
                 "libm",
@@ -37331,26 +37934,21 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-    name: "spkcal",
+    name: "android.hardware.audio.parameter_parser.service",
     owner: "xiaomi",
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/system_ext/bin/spkcal",
+                "proprietary/system_ext/bin/hw/android.hardware.audio.parameter_parser.service",
             ],
             shared_libs: [
-                "libstagefright",
-                "liblog",
-                "libcutils",
+                "android.hardware.audio.core-V3-ndk",
+                "av-audio-types-aidl-V3-ndk",
+                "libbase",
+                "libbinder_ndk",
+                "libmedia_helper",
+                "libmediautils",
                 "libutils",
-                "libandroid_runtime",
-                "libnativehelper",
-                "libaudioclient",
-                "libmediandk",
-                "libbinder",
-                "libstagefright_foundation",
-                "libmedia",
-                "libtinyalsa",
                 "libc++",
                 "libc",
                 "libm",
@@ -37359,77 +37957,11 @@ cc_prebuilt_binary {
         },
     },
     compile_multilib: "64",
-    check_elf_files: false,
     strip: {
         none: true,
     },
     prefer: true,
-    system_ext_specific: true,
-}
-
-cc_prebuilt_binary {
-    name: "spkcal_88263s",
-    owner: "xiaomi",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/system_ext/bin/spkcal_88263s",
-            ],
-            shared_libs: [
-                "libstagefright",
-                "liblog",
-                "libutils",
-                "libbinder",
-                "libstagefright_foundation",
-                "libmedia",
-                "libcutils",
-                "libaudioclient",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    check_elf_files: false,
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    system_ext_specific: true,
-}
-
-cc_prebuilt_binary {
-    name: "spkcal_88263s_m16",
-    owner: "xiaomi",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/system_ext/bin/spkcal_88263s_m16",
-            ],
-            shared_libs: [
-                "libstagefright",
-                "liblog",
-                "libutils",
-                "libbinder",
-                "libstagefright_foundation",
-                "libmedia",
-                "libcutils",
-                "libaudioclient",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    check_elf_files: false,
-    strip: {
-        none: true,
-    },
-    prefer: true,
+    relative_install_path: "hw",
     system_ext_specific: true,
 }
 
@@ -37467,12 +37999,12 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-    name: "spkcal_88263s_n12",
+    name: "spkcal_p10",
     owner: "xiaomi",
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/system_ext/bin/spkcal_88263s_n12",
+                "proprietary/system_ext/bin/spkcal_p10",
             ],
             shared_libs: [
                 "libstagefright",
@@ -37483,6 +38015,7 @@ cc_prebuilt_binary {
                 "libmedia",
                 "libcutils",
                 "libaudioclient",
+                "libtinyalsa",
                 "libc++",
                 "libc",
                 "libm",
@@ -37500,22 +38033,21 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-    name: "spkcal_88263s_n12a",
+    name: "spkcal_si_o12u",
     owner: "xiaomi",
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/system_ext/bin/spkcal_88263s_n12a",
+                "proprietary/system_ext/bin/spkcal_si_o12u",
             ],
             shared_libs: [
-                "libstagefright",
-                "liblog",
+                "libcutils",
                 "libutils",
+                "liblog",
+                "libaudioclient",
                 "libbinder",
                 "libstagefright_foundation",
                 "libmedia",
-                "libcutils",
-                "libaudioclient",
                 "libc++",
                 "libc",
                 "libm",
@@ -37533,22 +38065,21 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-    name: "spkcal_88263s_o10",
+    name: "spkcal_si_p12a",
     owner: "xiaomi",
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/system_ext/bin/spkcal_88263s_o10",
+                "proprietary/system_ext/bin/spkcal_si_p12a",
             ],
             shared_libs: [
-                "libstagefright",
-                "liblog",
+                "libcutils",
                 "libutils",
+                "liblog",
+                "libaudioclient",
                 "libbinder",
                 "libstagefright_foundation",
                 "libmedia",
-                "libcutils",
-                "libaudioclient",
                 "libc++",
                 "libc",
                 "libm",
@@ -37566,12 +38097,12 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-    name: "spkcal_tfa",
+    name: "spkcal_tfa98xx",
     owner: "xiaomi",
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/system_ext/bin/spkcal_tfa",
+                "proprietary/system_ext/bin/spkcal_tfa98xx",
             ],
             shared_libs: [
                 "libstagefright",
@@ -37581,7 +38112,6 @@ cc_prebuilt_binary {
                 "libstagefright_foundation",
                 "libmedia",
                 "libcutils",
-                "libtfa98xx_cal",
                 "libaudioclient",
                 "libc++",
                 "libc",
