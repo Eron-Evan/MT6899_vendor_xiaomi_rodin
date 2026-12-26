@@ -674,7 +674,6 @@ PRODUCT_COPY_FILES += \
     vendor/xiaomi/rodin/proprietary/vendor/etc/nn/video_aisr/2.0x/mtk_AISR_D1_Q8_dynamic_1k_8b_p.dla:$(TARGET_COPY_OUT_VENDOR)/etc/nn/video_aisr/2.0x/mtk_AISR_D1_Q8_dynamic_1k_8b_p.dla \
     vendor/xiaomi/rodin/proprietary/vendor/etc/nn/video_aisr/resolution_settings.json:$(TARGET_COPY_OUT_VENDOR)/etc/nn/video_aisr/resolution_settings.json \
     vendor/xiaomi/rodin/proprietary/vendor/etc/nnapi_powerhal.json:$(TARGET_COPY_OUT_VENDOR)/etc/nnapi_powerhal.json \
-    vendor/xiaomi/rodin/proprietary/vendor/etc/permissions/android.hardware.audio.pro.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.pro.xml \
     vendor/xiaomi/rodin/proprietary/vendor/etc/permissions/android.hardware.identity_credential.mitee.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.identity_credential.mitee.xml \
     vendor/xiaomi/rodin/proprietary/vendor/etc/permissions/camera_extensions.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/camera_extensions.xml \
     vendor/xiaomi/rodin/proprietary/vendor/etc/permissions/com.mediatek.hardware.vow.gva.tflite.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.mediatek.hardware.vow.gva.tflite.xml \
@@ -904,6 +903,7 @@ PRODUCT_PACKAGES += \
     libaal_cust \
     libaal_key \
     libaal_sec \
+    libaedv \
     libaimemc \
     libaispq \
     libapmonitor_vendor \
@@ -1077,7 +1077,7 @@ PRODUCT_PACKAGES += \
     libmispowerop \
     libmmprofile \
     libmnetlink_v104 \
-    libmnl-v33 \
+    libmnl-v34 \
     libmsbc_mtk \
     libmtk-fusion-ril-prop-vsim \
     libmtk-ril \
@@ -1726,12 +1726,10 @@ PRODUCT_PACKAGES += \
     vendor.xiaomi.sensor.citsensorservice-V1-ndk \
     xiaomi.system.hypsys.common-V1-ndk \
     libMiVideoFilter \
-    libapuwareapusys.mtk \
+    libaed \
     libapuwareapusys_v2.mtk \
     libapuwarehmp.mtk \
-    libapuwareutils.mtk \
     libapuwareutils_v2.mtk \
-    libapuwarexrp.mtk \
     libapuwarexrp_v2.mtk \
     libarmnn_ndk.mtk \
     libcmdl_ndk.mtk \
@@ -1744,16 +1742,19 @@ PRODUCT_PACKAGES += \
     libmtk_vt_wrapper \
     libmvpu_cic_ci_compiler.mtk \
     libmvpu_cic_ci_compiler_25.mtk \
+    libmvpu_cic_ci_compiler_31.mtk \
     libmvpu_clc_14_mvpu_elf_25.mtk \
     libmvpu_clc_mvpu_elf.mtk \
     libmvpu_config.mtk \
     libmvpu_engine.mtk \
     libmvpu_engine_25.mtk \
     libmvpu_engine_25_pub.mtk \
+    libmvpu_engine_31.mtk \
     libmvpu_engine_pub.mtk \
     libmvpu_pattern.mtk \
     libmvpu_pattern_25.mtk \
     libmvpu_pattern_25_pub.mtk \
+    libmvpu_pattern_31.mtk \
     libmvpu_pattern_pub.mtk \
     libmvpu_runtime.mtk \
     libmvpu_runtime_25.mtk \
@@ -1762,10 +1763,12 @@ PRODUCT_PACKAGES += \
     libmvpu_runtime_pub.mtk \
     libmvpuop25_mtk_cv.mtk \
     libmvpuop25_mtk_nn.mtk \
+    libmvpuop31_mtk_nn.mtk \
     libmvpuop_mtk_cv.mtk \
     libmvpuop_mtk_nn.mtk \
-    libneuron_graph_delegate.mtk \
+    libneuronusdk_adapter.10.mtk \
     libneuronusdk_adapter.mtk \
+    libneuropilot_scheduling_client.mtk \
     libnir_neon_driver_ndk.mtk \
     libsignal \
     libsink-mtk \
@@ -1775,16 +1778,14 @@ PRODUCT_PACKAGES += \
     libvcodec_capenc \
     libvt_avsync \
     vendor.mediatek.hardware.apuware.apusys-V5-ndk \
-    vendor.mediatek.hardware.apuware.apusys@1.0 \
     vendor.mediatek.hardware.apuware.apusys@2.0 \
     vendor.mediatek.hardware.apuware.apusys@2.1 \
     vendor.mediatek.hardware.apuware.hmp@1.0 \
     vendor.mediatek.hardware.apuware.utils-V1-ndk \
-    vendor.mediatek.hardware.apuware.utils@1.0 \
     vendor.mediatek.hardware.apuware.utils@2.0 \
     vendor.mediatek.hardware.apuware.xrp-V1-ndk \
-    vendor.mediatek.hardware.apuware.xrp@1.0 \
     vendor.mediatek.hardware.apuware.xrp@2.0 \
+    vendor.mediatek.hardware.neuropilot.scheduling-V1-ndk \
     vendor.mediatek.hardware.videotelephony-V1-ndk \
     vendor.mediatek.hardware.videotelephony@1.0 \
     anc.hal \
@@ -1813,6 +1814,7 @@ PRODUCT_PACKAGES += \
     com.xiaomi.plugin.swflip \
     com.xiaomi.plugin.swjpegencode \
     com.xiaomi.plugin.watermark \
+    com.xiaomi.plugin.watermarkV2 \
     com.xiaomi.plugin.hwjpeg \
     com.xiaomi.plugin.hwproc \
     com.xiaomi.plugin.memcpy \
@@ -1907,6 +1909,7 @@ PRODUCT_PACKAGES += \
     libmpbase \
     libmt_mitee \
     libpaperMode \
+    libpendant_wrapper \
     libportrait_repair_apu \
     librfs_warp \
     librhytheyecare \
